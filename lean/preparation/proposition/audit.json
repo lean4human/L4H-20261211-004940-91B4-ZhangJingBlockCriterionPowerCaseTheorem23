@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two weak inequalities include both endpoints. In particular the upper endpoint one is not removed when a diagonal exponent becomes zero.",
+      "clause": "closed-parameter",
+      "conclusion": "The guards have scope over the entire biconditional for each dimension and matrix, so the question concerns every admissible value.",
+      "definitions": "The power parameter is a real exponent in both diagonal powers, yielding twice the parameter and twice its complement relative to one.",
+      "dependencies": "The interval bounds use the ordered real numbers supplied by Mathlib and agree with the fractional bound one half in the journal.",
+      "hypotheses": "The paper explicitly specifies the closed upper interval after Remark 2.13, reproduced by the two weak inequalities in the target.",
+      "nonvacuity": "The parameter one and the dimension two are simultaneously admissible and support the endpoint counterexample recorded in the fixed upstream declaration.",
+      "quantifiers": "The first universal binder is over real parameters. Each of the two guards restricts that same parameter, followed by a universal dimension and matrix. This agrees with the pointwise family considered in the introduction and Theorem 2.3.",
+      "scope_and_credit": "The unnumbered paragraph following Remark 2.13 on printed page 601 is the authors’ explicit upper interval question. Theorem 2.3 proves the lower interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular and zero matrices are included. The additional formal dimension zero has empty matrix entries, so both sides hold and the extension preserves the source proposition.",
+      "clause": "all-finite-complex-matrices",
+      "conclusion": "The positive semidefinite statement and normality statement refer to the very same quantified matrix for every allowed dimension.",
+      "definitions": "Matrix indexed by Fin n in both coordinates with complex entries realizes the journal notation for square complex matrices. Each quadrant uses this same index set.",
+      "dependencies": "Mathlib finite matrix types, multiplication, conjugate transpose and the finite sum index of the block supply the ordinary finite-dimensional matrix operations.",
+      "hypotheses": "The source says let the matrix belong to the space of all square complex matrices. No nonsingularity or condition on the spectrum is imposed in either the source or target.",
+      "nonvacuity": "All complex two by two matrices satisfy the ambient type requirements. This includes the nonnormal matrix used by the upstream disproof.",
+      "quantifiers": "The matrix family is quantified over every natural dimension and every square complex matrix indexed by that dimension, matching the arbitrary member of the source matrix space.",
+      "scope_and_credit": "The finite complex square matrix convention is defined by Zhang and Jing in their introduction on page 595 and employed directly in Theorem 2.3 on page 597.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth power is the identity under the standard real-power convention in Lean, also at eigenvalue zero. The upper endpoint has lower-right identity; the half endpoint has both diagonal powers equal to the absolute value.",
+      "clause": "absolute-value-and-powers",
+      "conclusion": "The two diagonal blocks are exactly the powers of the same matrix absolute value written in the source, with exponents twice the parameter and twice its complement.",
+      "definitions": "The adjoint is conjugate transpose and the positive square root of the product of the adjoint with the matrix realizes the absolute value. Continuous functional calculus on its nonnegative spectrum defines the two real powers.",
+      "dependencies": "Mathlib supplies CFC.sqrt and cfc for self-adjoint matrices. Their interpretation on the positive square root of the adjoint product is spectral scalar evaluation, agreeing with the source definitions.",
+      "hypotheses": "The parameter bounds make both diagonal exponents nonnegative. Since the adjoint times the matrix is positive semidefinite, its positive square root and the spectral powers are meaningful even for singular matrices.",
+      "nonvacuity": "The square root and spectral powers are defined for every matrix in the domain. In particular the zero matrix and matrices with distinct nonzero singular values are included.",
+      "quantifiers": "Both corner powers are taken for every admissible parameter and every quantified matrix, using the same absolute value of that matrix for the two functional calculus applications.",
+      "scope_and_credit": "The matrix absolute value and adjoint are introduced on page 595. The displayed power matrix is stated on page 597 and the asked-for closed range appears on page 601.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the parameter equals one, the lower-right block becomes the identity, and the retained endpoint proof obtains the block as a Gram matrix. That valid boundary instance can refute the entire iff.",
+      "clause": "positive-semidefinite-equivalence",
+      "conclusion": "The upper-right quadrant is the adjoint and the lower-left quadrant is the input matrix. The two diagonal powers have the stated complementary exponents, and the iff preserves both necessary and sufficient directions.",
+      "definitions": "The four blocks are ordered as in Theorem 2.3. Matrix.PosSemidef expresses the Hermitian nonnegative order relative to zero on the full block matrix, and the right-hand equality expresses normality.",
+      "dependencies": "Mathlib Matrix.fromBlocks and Matrix.PosSemidef use the matrix order on the combined finite sum index. The two corner functions use the same positive square root defined from the adjoint product.",
+      "hypotheses": "Only the parameter bounds and finite complex matrix domain precede the equivalence. Both the positivity test and normality test occur as conclusions of the biconditional.",
+      "nonvacuity": "The endpoint proof supplies a finite nonnormal two by two matrix whose block is positive semidefinite. Thus the possibility of positivity without normality is an actual instance of the proposed equivalence.",
+      "quantifiers": "The equivalence lies inside all parameter and matrix binders, hence asserts each instance in both directions. It represents the question whether the entire universal proposition holds.",
+      "scope_and_credit": "The displayed biconditional is the one in Theorem 2.3 as extended by the authors’ concluding open paragraph. The distinct Question 2.14 is a more general function-family question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Normality has the ordinary meaning for singular matrices and for zero matrices. In empty dimension both products are equal, while in dimension two the endpoint counterexample gives unequal products.",
+      "clause": "normality-definition",
+      "conclusion": "Equality of the two adjoint products is the necessary and sufficient condition asked for in the source. Both implications are represented by the biconditional rather than a one-direction implication.",
+      "definitions": "Page 595 explicitly defines normality by equality of the adjoint times the matrix and the matrix times its adjoint. The target uses the identical equality in Lean notation.",
+      "dependencies": "Matrix.conjTranspose and matrix multiplication from Mathlib express exactly the operations used by the journal definition of a normal complex matrix.",
+      "hypotheses": "The input is a finite complex square matrix. The source and the target do not assume normality in advance, since normality is the right side of the equivalence to be tested.",
+      "nonvacuity": "There are normal and nonnormal complex square matrices in dimension two. The upstream witness distinguishes the two products by their first diagonal entries.",
+      "quantifiers": "Normality refers to every quantified matrix of the chosen dimension for each permitted real parameter. Its equality remains within the same universal biconditional.",
+      "scope_and_credit": "The normality definition appears on page 595 under the journal authors’ introductory notation. It is the same property used in Theorem 2.3 and in the closing question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1a29116d8839f2bd6058a88bdc9c572c243005ca91e54f991da6879cc6caf994",
+  "repository": "lean4human/L4H-20261211-004940-91B4-ZhangJingBlockCriterionPowerCaseTheorem23",
+  "reviewer_operation": "site-review-x1_drRmwTunYdzSUYdO9u4nCTbaRActSLGTLS0pmh9w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete journal article, printed pages 595–601, including the notation, the initial power question, Theorem 2.3, and the closing open questions. Page 601 lines 554–556 explicitly asks for the same theorem on the closed upper interval, so the frozen manuscript retains all parameters, every finite complex square matrix, the exact four blocks of Theorem 2.3, and both directions of the equivalence with normality. The source definition of the matrix absolute value and normality is on page 595. Singular matrices and the zero exponent convention are accounted for, and the empty dimension in Lean contributes a true instance. The separately numbered Question 2.14 generalizes the diagonal functions and is recorded independently. The journal authors Feng Zhang and Hefang Jing are credited for the source question, and the saved prior-solution citation points to the exact fixed Trureturing refutation of this universal closed upper interval claim. All source clauses are covered.",
+  "source_digest": "b81962edb10b95603b4132c86ec0a1a4f084436bf8c351c274ddab0e3229d2ee",
+  "target_id": "proposition"
+}
