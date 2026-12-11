@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-004940-91B4-ZhangJingBlockCriterionPowerCaseTheorem23",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a$ be a real number with $1/2\\le a\\le 1$ and let $A$ be any complex $n\\times n$ matrix, where $n$ is a natural number. Singular matrices are allowed. Does the following equivalence hold for every such $a$ and $A$?\n\n$$\n\\begin{pmatrix}\n|A|^{2a} & A^*\\\\\nA & |A|^{2(1-a)}\n\\end{pmatrix}\n\\succeq 0\n\\quad\\Longleftrightarrow\\quad\nA^*A=AA^*.\n$$\n\nHere $A^*$ is the conjugate transpose and $|A|=(A^*A)^{1/2}$ is the positive semidefinite square root. The powers of $|A|$ are defined by applying the scalar powers to its eigenvalues. The zeroth power is the identity matrix, including when $|A|$ is singular. The left side asserts that the block matrix is positive semidefinite, and the right side asserts that $A$ is normal.",
+          "title": "Zhang–Jing’s Upper-Interval Question on Block Positivity and Matrix Normality",
+          "value": "The question asks whether block positivity still characterizes matrix normality throughout the upper interval, including its upper endpoint."
+        },
+        "zh": {
+          "statement": "设 $a$ 为满足 $1/2\\le a\\le 1$ 的实数，$n$ 为自然数，$A$ 为任意 $n\\times n$ 复矩阵，允许 $A$ 为奇异矩阵。对每个这样的 $a$ 和 $A$，下列等价关系是否成立？\n\n$$\n\\begin{pmatrix}\n|A|^{2a} & A^*\\\\\nA & |A|^{2(1-a)}\n\\end{pmatrix}\n\\succeq 0\n\\quad\\Longleftrightarrow\\quad\nA^*A=AA^*.\n$$\n\n其中 $A^*$ 是共轭转置，$|A|=(A^*A)^{1/2}$ 是半正定平方根。矩阵 $|A|$ 的实数幂通过对其特征值取相应的标量幂来定义。零次幂取单位矩阵，这一约定也适用于奇异的 $|A|$。左边表示分块矩阵半正定，右边表示 $A$ 正规。",
+          "title": "Zhang–Jing 关于分块半正定性与矩阵正规性的问题（幂参数上区间）",
+          "value": "本题问分块矩阵的半正定性在整个上区间（含上端点）内是否仍能刻画矩阵正规性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Feng Zhang",
+          "Hefang Jing"
+        ],
+        "locator": "§2, the unnumbered paragraph immediately after Remark 2.13, printed p. 601 (PDF p. 7). See §1, pp. 595–596, for the notation and the initial power question, and Theorem 2.3, pp. 597–598, for the published lower interval.",
+        "path": "README.md",
+        "prior_credit": "Feng Zhang and Hefang Jing posed the question after Remark 2.13. Their Theorem 2.3 proves the equivalence when the power parameter ranges from zero to one half, including both endpoints. Trureturing refuted the proposed extension to the closed upper interval with a counterexample at the upper endpoint.",
+        "revision": "82971a48b6e7737aff76df3c66cc87318d606a8c",
+        "sha256": "b81962edb10b95603b4132c86ec0a1a4f084436bf8c351c274ddab0e3229d2ee"
+      },
+      "state": "preparing",
+      "target_digest": "b3864e8143c99189be2433b3e3e3172a404963a9afce00b8f849ea1d02b6c76a"
+    }
+  }
 }
