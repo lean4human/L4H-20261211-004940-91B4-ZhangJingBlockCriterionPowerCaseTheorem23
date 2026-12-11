@@ -24,6 +24,30 @@
           "value": "本题问分块矩阵的半正定性在整个上区间（含上端点）内是否仍能刻画矩阵正规性。"
         }
       },
+      "review": {
+        "boundary_cases": "Both one half and one are allowed, and singular matrices have no exclusion. Real zero power is the constant one, giving the identity matrix in the lower right at parameter one, even on the zero eigenspace. The dimension zero case of the Lean formulation gives an empty matrix equality and vacuous positive semidefiniteness, extending the usual positive finite dimensions harmlessly.",
+        "correspondence": {
+          "conclusion": "For every permitted parameter and complex square matrix, the block with the power of twice the parameter in the upper left, the power of twice one minus the parameter in the lower right, the adjoint in the upper right and the matrix in the lower left is positive semidefinite if and only if the matrix is normal.",
+          "correspondence": "Each real inequality in the source interval becomes an implication guard, dimension and matrix are universally bound, and the entire block formula precedes the biconditional. Real scalar powers are applied to the positive square root by self-adjoint continuous functional calculus. Normality is exactly equality of the two matrix products in the source order.",
+          "definitions": "Page 595 defines the conjugate transpose, the matrix absolute value as the positive square root of the adjoint product, the Hermitian positive semidefinite order, and normality as equality of the two adjoint products. The target uses CFC.sqrt, cfc, Matrix.fromBlocks, Matrix.PosSemidef and the same adjoint-product equality to express them.",
+          "hypotheses": "The parameter ranges over real numbers from one half to one inclusive. Every complex square matrix is permitted in each finite dimension. There are no nonsingularity, positivity, normality, continuity, or spectral-gap hypotheses on the input matrix.",
+          "reviewer": "site-review-x1_drRmwTunYdzSUYdO9u4nCTbaRActSLGTLS0pmh9w",
+          "scope": "The source is the independent unnumbered upper interval question posed after Remark 2.13. The separately numbered Question 2.14 permits more general pairs of scalar functions, and is already recorded under its own permanent identifier. The lower interval is a published theorem. The retained Trureturing result addresses the complete closed upper interval question through negation.",
+          "source_statement": "The journal text on printed page 601, lines 554–556, explicitly asks whether Theorem 2.3 holds for the closed upper interval. Theorem 2.3 on page 597, lines 189–196, supplies the displayed block and the equivalence to normality. The introduction on page 596 confirms that the question is about this parameterized family."
+        },
+        "dependencies": "The target imports Mathlib and uses its finite matrices, complex conjugate transpose, matrix multiplication, real powers and continuous functional calculus. The absolute value is itself positive semidefinite. The original notation on page 595 determines the same square root and order. The later independent formal disproof is cited in the retained publication metadata.",
+        "domains": "The scalar parameter and the scalar arguments of the power functions are real. Matrix entries are complex and the common index type is Fin n for each natural dimension. The absolute value has nonnegative spectrum, on which the real powers are interpreted spectrally.",
+        "evidence": {
+          "audit_sha256": "41b91d934a07b8338396d8a894dababf830f7ebac8d2a898d6c18de1500ec238",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1a29116d8839f2bd6058a88bdc9c572c243005ca91e54f991da6879cc6caf994"
+        },
+        "nonvacuity": "The interval contains one half, three quarters and one. In dimension two, the identity, zero matrix, and a nonnormal matrix all meet the domain conditions. The retained endpoint counterexample belongs to this domain, so the universal equivalence has genuine mathematical content.",
+        "preparer": "site-publication-82971a48b6e7737aff76df3c66cc87318d606a8c",
+        "reviewer": "site-review-x1_drRmwTunYdzSUYdO9u4nCTbaRActSLGTLS0pmh9w",
+        "source_sha256": "b81962edb10b95603b4132c86ec0a1a4f084436bf8c351c274ddab0e3229d2ee",
+        "target_digest": "b3864e8143c99189be2433b3e3e3172a404963a9afce00b8f849ea1d02b6c76a"
+      },
       "source": {
         "authors": [
           "Feng Zhang",
@@ -35,7 +59,7 @@
         "revision": "82971a48b6e7737aff76df3c66cc87318d606a8c",
         "sha256": "b81962edb10b95603b4132c86ec0a1a4f084436bf8c351c274ddab0e3229d2ee"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b3864e8143c99189be2433b3e3e3172a404963a9afce00b8f849ea1d02b6c76a"
     }
   }

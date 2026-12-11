@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a$ be a real number with $1/2\\le a\\le 1$ and let $A$ be any complex $n\\times n$ matrix, where $n$ is a natural number.",
+      "id": "closed-parameter",
+      "lean_fragment": "∀ a : ℝ, 1 / 2 ≤ a → a ≤ 1 → ∀ n : ℕ, ∀ A : Matrix (Fin n) (Fin n) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $A$ be any complex $n\\times n$ matrix, where $n$ is a natural number. Singular matrices are allowed.",
+      "id": "all-finite-complex-matrices",
+      "lean_fragment": "∀ n : ℕ, ∀ A : Matrix (Fin n) (Fin n) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $A^*$ is the conjugate transpose and $|A|=(A^*A)^{1/2}$ is the positive semidefinite square root. The powers of $|A|$ are defined by applying the scalar powers to its eigenvalues. The zeroth power is the identity matrix, including when $|A|$ is singular.",
+      "id": "absolute-value-and-powers",
+      "lean_fragment": "fromBlocks (cfc (fun x : ℝ => x ^ (2 * a)) (CFC.sqrt (Aᴴ * A))) Aᴴ A\n      (cfc (fun x : ℝ => x ^ (2 * (1 - a))) (CFC.sqrt (Aᴴ * A)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{pmatrix}\n|A|^{2a} & A^*\\\\\nA & |A|^{2(1-a)}\n\\end{pmatrix}\n\\succeq 0\n\\quad\\Longleftrightarrow\\quad\nA^*A=AA^*.\n$$",
+      "id": "positive-semidefinite-equivalence",
+      "lean_fragment": "(fromBlocks (cfc (fun x : ℝ => x ^ (2 * a)) (CFC.sqrt (Aᴴ * A))) Aᴴ A\n      (cfc (fun x : ℝ => x ^ (2 * (1 - a))) (CFC.sqrt (Aᴴ * A)))).PosSemidef ↔\n        Aᴴ * A = A * Aᴴ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The left side asserts that the block matrix is positive semidefinite, and the right side asserts that $A$ is normal.",
+      "id": "normality-definition",
+      "lean_fragment": ").PosSemidef ↔\n        Aᴴ * A = A * Aᴴ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-82971a48b6e7737aff76df3c66cc87318d606a8c",
+  "reading": {
+    "en": {
+      "contribution": "The target states the exact universal equivalence for finite complex matrices on that closed upper interval, retaining singular matrices and both endpoints. The zero power has its usual identity convention, so the upper endpoint is a genuine instance and allows a counterexample to the equivalence.",
+      "credit": "Feng Zhang and Hefang Jing posed the upper interval question after Remark 2.13 on page 601 of their 2025 paper. Their Theorem 2.3 establishes the lower interval. The cited Trureturing formal result refutes the upper interval question at the endpoint one. Question 2.14 is their separately stated generalization to scalar functions.",
+      "motivation": "The authors proved a block positivity criterion for normality with a power parameter between zero and one half. They explicitly asked whether the criterion continues to hold throughout the closed upper half of the parameter range, in their concluding paragraph.",
+      "statement": "Let $a$ be a real number with $1/2\\le a\\le 1$ and let $A$ be any complex $n\\times n$ matrix, where $n$ is a natural number. Singular matrices are allowed. Does the following equivalence hold for every such $a$ and $A$?\n\n$$\n\\begin{pmatrix}\n|A|^{2a} & A^*\\\\\nA & |A|^{2(1-a)}\n\\end{pmatrix}\n\\succeq 0\n\\quad\\Longleftrightarrow\\quad\nA^*A=AA^*.\n$$\n\nHere $A^*$ is the conjugate transpose and $|A|=(A^*A)^{1/2}$ is the positive semidefinite square root. The powers of $|A|$ are defined by applying the scalar powers to its eigenvalues. The zeroth power is the identity matrix, including when $|A|$ is singular. The left side asserts that the block matrix is positive semidefinite, and the right side asserts that $A$ is normal.",
+      "title": "Zhang–Jing’s Upper-Interval Question on Block Positivity and Matrix Normality"
+    },
+    "zh": {
+      "contribution": "本命题完整表述闭上半区间内对任意有限维复方阵的双向等价关系，包含两个端点和奇异矩阵。零次幂取单位矩阵，因此上端点也属于原问题，可用该端点的反例否证全称命题。",
+      "credit": "Feng Zhang 和 Hefang Jing 在二零二五年论文印刷第六百零一页紧接评注二点十三的段落提出此问，定理二点三证明了下半区间。文献中引用的 Trureturing 形式化结果在上端点一给出否证。第 2.14 问是原作者另行提出的函数族推广。",
+      "motivation": "原作者证明了幂参数从零到二分之一时分块半正定性与矩阵正规性的等价关系，并在论文末尾明确询问这一刻画能否扩展至闭上半区间。",
+      "statement": "设 $a$ 为满足 $1/2\\le a\\le 1$ 的实数，$n$ 为自然数，$A$ 为任意 $n\\times n$ 复矩阵，允许 $A$ 为奇异矩阵。对每个这样的 $a$ 和 $A$，下列等价关系是否成立？\n\n$$\n\\begin{pmatrix}\n|A|^{2a} & A^*\\\\\nA & |A|^{2(1-a)}\n\\end{pmatrix}\n\\succeq 0\n\\quad\\Longleftrightarrow\\quad\nA^*A=AA^*.\n$$\n\n其中 $A^*$ 是共轭转置，$|A|=(A^*A)^{1/2}$ 是半正定平方根。矩阵 $|A|$ 的实数幂通过对其特征值取相应的标量幂来定义。零次幂取单位矩阵，这一约定也适用于奇异的 $|A|$。左边表示分块矩阵半正定，右边表示 $A$ 正规。",
+      "title": "Zhang–Jing 关于分块半正定性与矩阵正规性的问题（幂参数上区间）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-004940-91B4-ZhangJingBlockCriterionPowerCaseTheorem23",
+  "review_scope": {
+    "boundary_cases": "Both one half and one are allowed, and singular matrices have no exclusion. Real zero power is the constant one, giving the identity matrix in the lower right at parameter one, even on the zero eigenspace. The dimension zero case of the Lean formulation gives an empty matrix equality and vacuous positive semidefiniteness, extending the usual positive finite dimensions harmlessly.",
+    "correspondence": {
+      "conclusion": "For every permitted parameter and complex square matrix, the block with the power of twice the parameter in the upper left, the power of twice one minus the parameter in the lower right, the adjoint in the upper right and the matrix in the lower left is positive semidefinite if and only if the matrix is normal.",
+      "correspondence": "Each real inequality in the source interval becomes an implication guard, dimension and matrix are universally bound, and the entire block formula precedes the biconditional. Real scalar powers are applied to the positive square root by self-adjoint continuous functional calculus. Normality is exactly equality of the two matrix products in the source order.",
+      "definitions": "Page 595 defines the conjugate transpose, the matrix absolute value as the positive square root of the adjoint product, the Hermitian positive semidefinite order, and normality as equality of the two adjoint products. The target uses CFC.sqrt, cfc, Matrix.fromBlocks, Matrix.PosSemidef and the same adjoint-product equality to express them.",
+      "hypotheses": "The parameter ranges over real numbers from one half to one inclusive. Every complex square matrix is permitted in each finite dimension. There are no nonsingularity, positivity, normality, continuity, or spectral-gap hypotheses on the input matrix.",
+      "reviewer": "site-review-x1_drRmwTunYdzSUYdO9u4nCTbaRActSLGTLS0pmh9w",
+      "scope": "The source is the independent unnumbered upper interval question posed after Remark 2.13. The separately numbered Question 2.14 permits more general pairs of scalar functions, and is already recorded under its own permanent identifier. The lower interval is a published theorem. The retained Trureturing result addresses the complete closed upper interval question through negation.",
+      "source_statement": "The journal text on printed page 601, lines 554–556, explicitly asks whether Theorem 2.3 holds for the closed upper interval. Theorem 2.3 on page 597, lines 189–196, supplies the displayed block and the equivalence to normality. The introduction on page 596 confirms that the question is about this parameterized family."
+    },
+    "dependencies": "The target imports Mathlib and uses its finite matrices, complex conjugate transpose, matrix multiplication, real powers and continuous functional calculus. The absolute value is itself positive semidefinite. The original notation on page 595 determines the same square root and order. The later independent formal disproof is cited in the retained publication metadata.",
+    "domains": "The scalar parameter and the scalar arguments of the power functions are real. Matrix entries are complex and the common index type is Fin n for each natural dimension. The absolute value has nonnegative spectrum, on which the real powers are interpreted spectrally.",
+    "nonvacuity": "The interval contains one half, three quarters and one. In dimension two, the identity, zero matrix, and a nonnormal matrix all meet the domain conditions. The retained endpoint counterexample belongs to this domain, so the universal equivalence has genuine mathematical content.",
+    "preparer": "site-publication-82971a48b6e7737aff76df3c66cc87318d606a8c",
+    "reviewer": "site-review-x1_drRmwTunYdzSUYdO9u4nCTbaRActSLGTLS0pmh9w",
+    "source_sha256": "b81962edb10b95603b4132c86ec0a1a4f084436bf8c351c274ddab0e3229d2ee",
+    "target_digest": "b3864e8143c99189be2433b3e3e3172a404963a9afce00b8f849ea1d02b6c76a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Feng Zhang",
+      "Hefang Jing"
+    ],
+    "locator": "§2, the unnumbered paragraph immediately after Remark 2.13, printed p. 601 (PDF p. 7). See §1, pp. 595–596, for the notation and the initial power question, and Theorem 2.3, pp. 597–598, for the published lower interval.",
+    "path": "README.md",
+    "prior_credit": "Feng Zhang and Hefang Jing posed the question after Remark 2.13. Their Theorem 2.3 proves the equivalence when the power parameter ranges from zero to one half, including both endpoints. Trureturing refuted the proposed extension to the closed upper interval with a counterexample at the upper endpoint.",
+    "revision": "82971a48b6e7737aff76df3c66cc87318d606a8c",
+    "sha256": "b81962edb10b95603b4132c86ec0a1a4f084436bf8c351c274ddab0e3229d2ee"
+  },
+  "source_digest": "b81962edb10b95603b4132c86ec0a1a4f084436bf8c351c274ddab0e3229d2ee",
+  "sources": {
+    "README.md": {
+      "sha256": "b81962edb10b95603b4132c86ec0a1a4f084436bf8c351c274ddab0e3229d2ee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℝ, 1 / 2 ≤ a → a ≤ 1 → ∀ n : ℕ, ∀ A : Matrix (Fin n) (Fin n) ℂ,\n    (fromBlocks (cfc (fun x : ℝ => x ^ (2 * a)) (CFC.sqrt (Aᴴ * A))) Aᴴ A\n      (cfc (fun x : ℝ => x ^ (2 * (1 - a))) (CFC.sqrt (Aᴴ * A)))).PosSemidef ↔\n        Aᴴ * A = A * Aᴴ\n",
+    "state": "preparing",
+    "target_digest": "b3864e8143c99189be2433b3e3e3172a404963a9afce00b8f849ea1d02b6c76a"
+  },
+  "target_id": "proposition"
+}
